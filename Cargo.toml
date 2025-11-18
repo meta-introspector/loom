@@ -16,29 +16,31 @@ repository = "https://github.com/tokio-rs/loom"
 readme = "README.md"
 keywords = ["atomic", "lock-free"]
 categories = ["concurrency", "data-structures"]
-rust-version = "1.73"
+# rust-version = "1.73"
 
 [features]
 default = []
-checkpoint = ["serde", "serde_json"]
+checkpoint = [
+#"serde", "serde_json"
+]
 futures = []
 
 [dependencies]
-cfg-if = "1.0.0"
-scoped-tls = "1.0.0"
+cfg-if.workspace=true # = "1.0.0"
+scoped-tls.workspace=true # = "1.0.0"
 
 # Provides a generator based runtime
-generator = "0.8.1"
+generator.workspace=true # = "0.8.1"
 
 # Requires for "checkpoint" feature
-serde = { version = "1.0.113", features = ["derive"], optional = true }
-serde_json = { version = "1.0.33", optional = true }
+serde.workspace=true # = { version = "1.0.113", features = ["derive"], optional = true }
+serde_json.workspace=true # = { version = "1.0.33", optional = true }
 
-tracing = { version = "0.1.27", default-features = false, features = ["std"] }
-tracing-subscriber = { version = "0.3.8", features = ["env-filter"] }
+tracing.workspace=true # = { version = "0.1.27", default-features = false, features = ["std"] }
+tracing-subscriber.workspace=true # = { version = "0.3.8", features = ["env-filter"] }
 
 [dev-dependencies]
-futures-util = "0.3.0"
+futures-util.workspace=true # = "0.3.0"
 
 [package.metadata.docs.rs]
 all-features = true
